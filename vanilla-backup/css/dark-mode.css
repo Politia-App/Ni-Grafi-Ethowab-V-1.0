@@ -1,0 +1,83 @@
+[data-theme="dark"] {
+  --bg-primary: #16120E;
+  --bg-secondary: #1E1912;
+  --bg-tertiary: #251E16;
+  --bg-card: #1E1912;
+  --text-primary: #F0EBE0;
+  --text-secondary: #C8BFB0;
+  --text-muted: #7A7268;
+  --text-verse: #EDE5D8;
+  --accent: #C67C3A;
+  --accent-light: #E09A55;
+  --accent-gold: #D4A843;
+  --accent-gold-light: #2A2010;
+  --border: #2E2820;
+  --border-light: #3A3228;
+  --highlight-bg: #3A3010;
+  --highlight-border: #A08020;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --shadow-med: rgba(0, 0, 0, 0.5);
+}
+
+.settings-section.mobile-only {
+  display: none;
+}
+
+/* RTL adjustments for dark theme: place toggle and menu on the left */
+[dir="rtl"] .mobile-menu {
+  left: 1rem;
+  right: auto;
+}
+
+[dir="rtl"] .mobile-menu-item {
+  justify-content: flex-end;
+  text-align: right;
+  direction: rtl;
+}
+
+/* Hide theme toggle inside mobile menu on small screens (dark theme) */
+@media (max-width: 768px) {
+  .settings-section.mobile-only {
+    display: block;
+  }
+
+  #mobileThemeBtn {
+    display: none !important;
+  }
+
+  /* Move language button out of the mobile menu and place it in the header area (dark theme) */
+  #mobileLangBtn {
+    position: fixed !important;
+    top: calc((var(--header-h) - 36px) / 2);
+    right: 1rem;
+    left: auto;
+    height: 36px;
+    padding: 0 0.75rem;
+    border-radius: var(--radius-sm);
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.35rem !important;
+    z-index: 220;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* RTL: place language button on the left for Arabic pages */
+  [dir="rtl"] #mobileLangBtn {
+    left: 1rem;
+    right: auto;
+  }
+
+  /* Hide language button while the mobile menu is open (dark theme) */
+  #mobileMenu.open #mobileLangBtn {
+    display: none !important;
+  }
+
+  /* Hide chapter navigation buttons on mobile */
+  .chapter-nav-btn {
+    display: none !important;
+  }
+}

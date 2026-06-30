@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Language" content="ar">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="language" content="Arabic, English, Français, Deutsch, ⲕⲉⲙⲉ">
+  <meta name="supported-languages" content="ar,en,fr,de,cop">
+  <title>ني غرافي إثؤواب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Coptic&family=IBM+Plex+Sans+Arabic:wght@300;400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/light-mode.css">
+  <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+
+<body>
+
+  <header class="header" id="mainHeader">
+    <div class="header-brand" id="headerBrand">
+      <div class="header-icon" aria-hidden="true"><i class="fas fa-cross"></i></div>
+      <div>
+        <div class="header-title" id="appTitle">ني غرافي إثؤواب</div>
+        <div class="header-subtitle" id="appSubtitle">الكتاب المقدس</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" title="بحث" aria-label="بحث"><i class="fas fa-search"></i></button>
+      <button class="lang-btn" id="langBtn"><i class="fas fa-globe"></i> <span id="langLabel">ع</span> <i
+          class="fas fa-chevron-down" style="font-size:0.65rem"></i></button>
+      <button class="icon-btn" id="themeBtn" title="تبديل الثيم"><i class="fas fa-moon"></i></button>
+      <button class="icon-btn" id="settingsBtn" title="الإعدادات"><i class="fas fa-sliders-h"></i></button>
+      <button class="icon-btn" id="sidebarToggle" title="القائمة"><i class="fas fa-book-open"></i></button>
+      <button class="icon-btn mobile-menu-toggle" id="mobileMenuToggle" title="القائمة"><i
+          class="fas fa-bars"></i></button>
+    </div>
+  </header>
+
+  <div class="lang-dropdown" id="langDropdown">
+    <div class="lang-item active" data-lang="ar">
+      <span class="lang-flag">Ar</span> العربية
+    </div>
+    <div class="lang-item" data-lang="en">
+      <span class="lang-flag">🇬🇧</span> English
+    </div>
+    <div class="lang-item" data-lang="fr">
+      <span class="lang-flag">🇫🇷</span> Français
+    </div>
+    <div class="lang-item" data-lang="de">
+      <span class="lang-flag">🇩🇪</span> Deutsch
+    </div>
+    <div class="lang-item" data-lang="cop">
+      <span class="lang-flag">CO</span> ⲕⲉⲙⲉ
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <button class="mobile-menu-item" id="mobileSearchBtn" title="بحث" data-i18n-title="search"><i
+        class="fas fa-search"></i><span data-i18n="search">بحث</span></button>
+    <button class="mobile-menu-item" id="mobileLangBtn" title="اللغة" data-i18n-title="language"><i
+        class="fas fa-globe"></i><span data-i18n="language">اللغة</span></button>
+    <button class="mobile-menu-item" id="mobileThemeBtn" title="المظهر" data-i18n-title="appearance"><i
+        class="fas fa-moon"></i><span data-i18n="appearance">المظهر</span></button>
+    <button class="mobile-menu-item" id="mobileSettingsBtn" title="الإعدادات" data-i18n-title="settings"><i
+        class="fas fa-sliders-h"></i><span data-i18n="settings">الإعدادات</span></button>
+    <button class="mobile-menu-item" id="mobileSidebarBtn" title="القائمة" data-i18n-title="menu"><i
+        class="fas fa-book-open"></i><span data-i18n="menu">القائمة</span></button>
+  </div>
+
+  <div class="filter-bar" id="filterBar">
+    <div class="filter-group">
+      <button class="filter-pill active" data-testament="all" id="tAll">
+        <i class="fas fa-book"></i> <span data-i18n="all">الكل</span>
+      </button>
+      <button class="filter-pill" data-testament="old" id="tOld">
+        <span data-i18n="ot">العهد القديم</span>
+      </button>
+      <button class="filter-pill" data-testament="new" id="tNew">
+        <span data-i18n="nt">العهد الجديد</span>
+      </button>
+    </div>
+    <div class="filter-sep"></div>
+    <div class="filter-group">
+      <button class="filter-pill" id="readModeBtn" data-i18n="readMode">
+        <i class="fas fa-book-reader"></i> <span data-i18n="readMode">قراءة</span>
+      </button>
+      <button class="icon-btn" id="focusModeBtn" title="وضع التركيز" style="height:32px;width:32px">
+        <i class="fas fa-expand-arrows-alt"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="overlay-dim" id="overlayDim"></div>
+
+  <div class="main" id="mainLayout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-search">
+        <input type="text" id="bookSearch" placeholder="ابحث عن سفر…" aria-label="بحث في الأسفار">
+      </div>
+      <div class="sidebar-list" id="bookList"></div>
+    </aside>
+
+    <main class="reader" id="reader">
+      <div class="reader-inner" id="readerInner">
+      </div>
+    </main>
+
+    <aside class="tafsir-panel" id="tafsirPanel">
+      <div class="tafsir-header">
+        <i class="fas fa-book-open" style="color:var(--accent)"></i>
+        <h3 data-i18n="tafsir">التفسير</h3>
+        <button class="tafsir-close" id="tafsirClose" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="tafsir-verse" id="tafsirVerse"></div>
+      <div class="tafsir-content" id="tafsirContent">
+        <div class="tafsir-loading" id="tafsirLoading" style="display:none">
+          <div class="tafsir-spinner"></div>
+          <span data-i18n="loading">جاري التحميل…</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <aside class="settings-panel" id="settingsPanel">
+    <div class="settings-header">
+      <i class="fas fa-sliders-h" style="color:var(--accent)"></i>
+      <h3 data-i18n="settings">الإعدادات</h3>
+      <button class="tafsir-close" id="settingsClose" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="settings-body">
+      <div class="settings-section mobile-only">
+        <div class="settings-section-title" data-i18n="language">اللغة</div>
+        <div class="style-grid">
+          <div class="style-option active" data-lang-opt="ar">العربية</div>
+          <div class="style-option" data-lang-opt="en">English</div>
+          <div class="style-option" data-lang-opt="fr">Français</div>
+          <div class="style-option" data-lang-opt="de">Deutsch</div>
+          <div class="style-option" data-lang-opt="cop">ⲕⲉⲙⲉ</div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-section-title" data-i18n="typography">الخط</div>
+        <div class="settings-row">
+          <label data-i18n="fontSize">حجم الخط</label>
+          <div class="font-size-controls">
+            <button class="icon-btn" id="fontDecBtn" style="height:28px;width:28px;font-size:0.75rem"><i
+                class="fas fa-minus"></i></button>
+            <span class="font-size-val" id="fontSizeVal">18</span>
+            <button class="icon-btn" id="fontIncBtn" style="height:28px;width:28px;font-size:0.75rem"><i
+                class="fas fa-plus"></i></button>
+          </div>
+        </div>
+        <div class="settings-row" style="flex-direction:column;align-items:flex-start;gap:0.5rem">
+          <label data-i18n="fontStyle">نمط الخط</label>
+          <div class="style-grid" style="width:100%">
+            <div class="style-option active" data-font="amiri" style="font-family:'Amiri',serif">أميري</div>
+            <div class="style-option" data-font="lora" style="font-family:'Lora',serif">Lora</div>
+            <div class="style-option" data-font="libre" style="font-family:'Libre Baskerville',serif">Libre</div>
+            <div class="style-option" data-font="system" style="font-family:serif">افتراضي</div>
+          </div>
+        </div>
+        <div class="settings-row">
+          <label data-i18n="textColor">لون النص</label>
+          <input type="color" id="textColorPicker" value="#2C2420" title="لون النص">
+        </div>
+        <div class="settings-row">
+          <label data-i18n="lineHeight">تباعد الأسطر</label>
+          <input type="range" id="lineHeightSlider" min="1.5" max="2.8" step="0.1" value="1.9"
+            style="flex:1;accent-color:var(--accent)">
+          <span style="font-size:0.8rem;color:var(--text-muted);min-width:28px;text-align:center"
+            id="lineHeightVal">1.9</span>
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-section-title" data-i18n="theme">المظهر</div>
+        <div class="style-grid">
+          <div class="style-option active" data-theme-opt="light"><i class="fas fa-sun"></i> <span
+              data-i18n="themeLight">فاتح</span></div>
+          <div class="style-option" data-theme-opt="dark"><i class="fas fa-moon"></i> <span
+              data-i18n="themeDark">داكن</span></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="بحث">
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="ابحث في الكتاب المقدس…" autocomplete="off">
+        <button class="icon-btn" id="searchClose" style="height:28px;width:28px;font-size:0.8rem;flex-shrink:0"><i
+            class="fas fa-times"></i></button>
+      </div>
+      <div class="search-results" id="searchResults">
+        <div class="search-empty" data-i18n="searchPrompt">اكتب للبحث في الكتاب المقدس</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ctx-menu" id="ctxMenu" role="menu">
+    <div class="ctx-item" id="ctxRead"><i class="fas fa-book-open"></i> <span data-i18n="read">قراءة</span></div>
+    <div class="ctx-item" id="ctxSelect"><i class="fas fa-text-width"></i> <span data-i18n="selectText">تحديد
+        النص</span></div>
+    <div class="ctx-item" id="ctxHighlight"><i class="fas fa-highlighter"></i> <span data-i18n="highlight">تمييز</span>
+    </div>
+    <div class="ctx-sep"></div>
+    <div class="ctx-item" id="ctxTafsir"><i class="fas fa-book"></i> <span data-i18n="tafsir">تفسير</span></div>
+  </div>
+
+
+  <div class="reading-mode-badge" id="readingBadge"><i class="fas fa-book-reader"></i> <span id="readingBadgeText">وضع
+      القراءة</span></div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="Javascript/verses.js"></script>
+  <script src="Javascript/app.js"></script>
+</body>
+
+</html>
